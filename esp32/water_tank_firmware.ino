@@ -17,6 +17,11 @@ const char* WIFI_PASSWORD = "YOUR_WIFI_PASSWORD";
 const char* SUPABASE_URL    = "https://drohskjgaakvfbiippib.supabase.co";
 const char* SUPABASE_ANON   = "sb_publishable_IxzJX-sWXQintEWVbdN1Rg_CftjiT4b";
 
+// ── Firebase credentials (for GSVBilling sync) ───────────────
+const char* FIREBASE_URL    = "https://smart-billing-system-5c276-default-rtdb.firebaseio.com";
+const char* HOUSE_ID        = "watertank";
+
+
 // ── GPIO Pin map ──────────────────────────────────────────────
 #define PIN_RELAY         5    // Relay IN (motor ON/OFF)
 #define PIN_ACS712        34   // ACS712 analog out (current)
@@ -303,6 +308,9 @@ void postSensorData() {
   String payload;
   serializeJson(doc, payload);
   postToSupabase("/rest/v1/sensor_data", payload);
+  
+  // -- Sync to Firebase for GSVBilling --
+  postToFirebase(payload);
 }
 
 void postMotorEvent(String state, String reason, unsigned long runtimeSec) {
@@ -337,6 +345,20 @@ void postToSupabase(String path, String payload) {
   int code = http.POST(payload);
   if (code != 201) {
     Serial.printf("[Supabase] POST failed: %d — %s\n", code, path.c_str());
+  }
+  http.end();
+}
+
+void postToFirebase(String payload) {
+  HTTPClient http;
+  String path = String(FIREBASE_URL) + "/houses/" + HOUSE_ID + "/system_status.json";
+  http.begin(path);
+  http.addHeader("Content-Type", "application/json");
+  
+  // Use PUT or PATCH to overwrite the system_status object
+  int code = http.PUT(payload);
+  if (code != 200) {
+    Serial.printf("[Firebase] PUT failed: %d\n", code);
   }
   http.end();
 }
