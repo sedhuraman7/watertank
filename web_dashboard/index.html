@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Water Tank IoT</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <div class="dashboard-container">
+        <header class="glass-panel">
+            <div class="logo">
+                <span class="material-icons-round">water_drop</span>
+                <h1>AquaSync</h1>
+            </div>
+            <div class="status-indicator">
+                <div class="dot" id="connection-dot"></div>
+                <span id="connection-text">Connecting...</span>
+            </div>
+        </header>
+
+        <main>
+            <div class="top-row">
+                <div class="card glass-panel water-level-card">
+                    <h2>Water Level</h2>
+                    <div class="progress-circle" id="water-level-circle">
+                        <svg>
+                            <circle cx="70" cy="70" r="70"></circle>
+                            <circle cx="70" cy="70" r="70" id="water-level-bar"></circle>
+                        </svg>
+                        <div class="percentage">
+                            <span id="water-level-text">0</span>%
+                        </div>
+                    </div>
+                    <p class="water-status" id="water-status-text">Loading...</p>
+                </div>
+
+                <div class="card glass-panel motor-card">
+                    <h2>Motor Control</h2>
+                    <div class="motor-status-display" id="motor-status-display">
+                        <span class="material-icons-round motor-icon">power</span>
+                        <h3 id="motor-status-text">OFF</h3>
+                    </div>
+                    <div class="toggle-container">
+                        <label class="switch">
+                            <input type="checkbox" id="motor-toggle">
+                            <span class="slider round"></span>
+                        </label>
+                        <span class="toggle-label">Manual Override</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metric-card glass-panel">
+                    <span class="material-icons-round metric-icon">electric_bolt</span>
+                    <div class="metric-info">
+                        <h3>Voltage</h3>
+                        <p><span id="voltage-text">0</span> V</p>
+                    </div>
+                </div>
+                <div class="metric-card glass-panel">
+                    <span class="material-icons-round metric-icon">speed</span>
+                    <div class="metric-info">
+                        <h3>Current</h3>
+                        <p><span id="current-text">0.0</span> A</p>
+                    </div>
+                </div>
+                <div class="metric-card glass-panel">
+                    <span class="material-icons-round metric-icon">bolt</span>
+                    <div class="metric-info">
+                        <h3>Power</h3>
+                        <p><span id="power-text">0</span> W</p>
+                    </div>
+                </div>
+                <div class="metric-card glass-panel highlight-card">
+                    <span class="material-icons-round metric-icon">payments</span>
+                    <div class="metric-info">
+                        <h3>Est. Bill</h3>
+                        <p>₹<span id="bill-text">0.00</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card glass-panel alerts-card">
+                <div class="alerts-header">
+                    <h2>System Alerts</h2>
+                    <span class="material-icons-round">notifications</span>
+                </div>
+                <ul class="alerts-list" id="alerts-list">
+                    <li>Loading alerts...</li>
+                </ul>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
